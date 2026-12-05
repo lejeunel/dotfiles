@@ -7,7 +7,7 @@
 
       imports = with inputs.self.modules.nixos; [
         system-desktop
-
+	docker
       ];
 
       networking.hostName = "ulahup"; # Define your hostname.
@@ -15,7 +15,6 @@
       powerManagement.enable = true;
       powerManagement.powertop.enable = true;
       services.thermald.enable = true;
-      # services.tlp.enable = true;
 
       # Set your time zone.
       time.timeZone = "Europe/Paris";

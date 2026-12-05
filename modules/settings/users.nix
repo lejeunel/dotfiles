@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.nixos.users =
-    { pkgs, ... }:
+    { pkgs, lib, config, ... }:
     {
       programs.zsh.enable = true;
 
@@ -14,13 +14,8 @@
         isNormalUser = true;
         home = "/home/laurent";
         extraGroups = [
-          "wheel"
-          "networkmanager"
-          "docker"
-          "keyd"
-          "uinput"
-          "input"
-        ];
+          "wheel" "networkmanager" "keyd" "uinput" "input"
+        ] ++ lib.optional config.virtualisation.docker.enable "docker";
         shell = pkgs.zsh;
       };
 
