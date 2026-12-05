@@ -2,9 +2,6 @@
   flake.modules.homeManager.emacs =
     { pkgs, config, ... }:
     {
-      home.file.".config/doom".source =
-        config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/doom";
-
       home.sessionPath = [
         "${config.home.homeDirectory}/.config/emacs/bin"
         "${config.home.homeDirectory}/.local/scripts"
@@ -88,14 +85,6 @@
               --eval "(setq org-src-preserve-indentation t)" \
               "$1" \
               -f org-babel-tangle
-        '';
-      };
-
-      home.file.".local/scripts/doom-install" = {
-        executable = true;
-        text = ''
-          ${pkgs.git}/bin/git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
-            ~/.config/emacs/bin/doom install
         '';
       };
 
