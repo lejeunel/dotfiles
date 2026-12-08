@@ -1,11 +1,23 @@
-{
+{inputs, ...}:{
   flake.modules.homeManager.git =
-    { pkgs, ... }:
+    { pkgs, config, ... }:
     {
       home.packages = with pkgs; [
         lazygit
       ];
+ 
+      imports = with inputs.self.modules.homeManager; [
+	sops
+      ];
 
+      sops.secrets.github-pat = { };
+      home.activation.gitCredentials = ''
+          cat > ${config.home.homeDirectory}/.git-credentials <<EOF
+        https://$(cat ${config.sops.secrets.github-pat.path})@github.com
+        EOF
+          chmod 600 ${config.home.homeDirectory}/.git-credentials
+      '';
+      
       programs.git = {
         enable = true;
         settings = {
@@ -26,7 +38,6 @@
           pull.rebase = false;
         };
       };
-
     };
 
 }

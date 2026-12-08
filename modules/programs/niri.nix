@@ -47,7 +47,6 @@
     in
     {
       home.packages = with pkgs; [
-        swappy
         libnotify
         cliphist
         wl-clipboard
@@ -172,7 +171,8 @@
             "Mod+Alt+L".action.spawn-sh = "${pkgs.dux-shell}/bin/dms ipc call lock lock";
             "Mod+Space".action.toggle-overview = [ ];
             "Mod+Shift+Space".action.switch-layout = "next";
-            "Mod+S".action.screenshot = [ ];
+            "Mod+S".action.spawn-sh =
+              "${pkgs.grim}/bin/grim -g \"$(${pkgs.slurp}/bin/slurp)\" - | ${pkgs.satty}/bin/satty --filename - --copy-command ${pkgs.wl-clipboard}/bin/wl-copy --early-exit";
             "Mod+C".action.spawn-sh = "${pkgs.dux-shell}/bin/dms ipc call notifications toggle";
             "Mod+W".action.close-window = [ ];
             "Mod+F".action.maximize-column = [ ];

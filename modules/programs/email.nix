@@ -2,7 +2,7 @@ let
   name = "Laurent Lejeune";
   maildir = ".mail";
 in
-{
+{inputs, ...}:{
 
   flake.modules.homeManager.email =
     {
@@ -11,6 +11,11 @@ in
       ...
     }:
     {
+
+      imports = with inputs.self.modules.homeManager; [
+	sops
+      ];
+      
       sops.secrets."email/gandi" = { };
       sops.secrets."email/gmail" = { };
       accounts.email = {
@@ -85,22 +90,22 @@ in
         mbsync.enable = true;
         notmuch = {
           enable = true;
-          hooks = {
-            preNew = "mbsync --all";
-          };
-          new = {
-            ignore = [
-              "trash"
-              "*.json"
-            ];
-            tags = [ "new" ];
-          };
-          search.excludeTags = [
+          settings = {
+            maildir.synchronize_flags = true;
+	    search.exclude_tags = [
             "trash"
             "deleted"
             "spam"
           ];
-          maildir.synchronizeFlags = true;
+	    new = {
+              ignore = [
+		 "trash"
+		"*.json"
+              ];
+              tags = [ "new" ];
+            };
+          
+	  };
         };
       };
 
@@ -116,24 +121,27 @@ in
         executable = true;
         text = ''
           #!/usr/bin/env bash
-          set -euo pipefail  # Strict error handling
+          set -euo pipefail
           export NOTMUCH_CONFIG=${config.home.homeDirectory}/.config/notmuch/default/config
           ${pkgs.notmuch}/bin/notmuch new
 
-          # Process each new message and send notification
-          ${pkgs.notmuch}/bin/notmuch search --output=summary tag:new | while read -r line; do
-              # Extract relevant parts (adjust based on your notmuch output format)
-              from=$(echo "$line" | sed -E 's/.*\] ([^;]+);.*/\1/')
+          # Above this many new emails, send a single summary notification
+          max_individual_notifications=5
 
-              # Extract subject (everything after "; ")
-              subject=$(echo "$line" | sed -E 's/.*; (.*)/\1/')
+          # Only notify for recent mail, so a re-index of old mail stays quiet
+          query='tag:new and date:1d..'
+          count=$(${pkgs.notmuch}/bin/notmuch count "$query")
 
-              # Clean up any trailing tags like "(new unread)"
-              subject=$(echo "$subject" | sed -E 's/\([^)]*\)$//' | xargs -0)
-
-              # Send notification
-              notify-send -t 5000 -- "New email from $from" "$subject"
-          done
+          if [ "$count" -gt "$max_individual_notifications" ]; then
+              ${pkgs.libnotify}/bin/notify-send -t 5000 -- "$count new emails"
+          elif [ "$count" -gt 0 ]; then
+              ${pkgs.notmuch}/bin/notmuch search --output=summary "$query" | while read -r line; do
+                  from=$(echo "$line" | sed -E 's/.*\] ([^;]+);.*/\1/')
+                  subject=$(echo "$line" | sed -E 's/.*; (.*)/\1/')
+                  subject=$(echo "$subject" | sed -E 's/\([^)]*\)$//' | xargs -0)
+                  ${pkgs.libnotify}/bin/notify-send -t 5000 -- "New email from $from" "$subject"
+              done
+          fi
 
           ${pkgs.afew}/bin/afew --tag --new
         '';

@@ -9,7 +9,7 @@
       dev
 
       aws
-      
+      email
       drawing
       messaging
       office

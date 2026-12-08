@@ -24,7 +24,6 @@
         enable = true;
         powerOnBoot = true;
       };
-    services.blueman.enable = true;
 
     # Fingerprint reader, firmware updates via LVFS
     services.fprintd.enable = true;
