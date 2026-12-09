@@ -15,11 +15,6 @@ Install a home-manager profile defined in the flake:
 ./hey hm-switch .#<USER>@<HOST>
 #+end_src
 
-** Enabling experimental features globally when installing from standalone home-manager
-#+begin_src shell
-echo "experimental-features = nix-command flakes" > ~/.config/nix/nix.conf
-#+end_src
-
 * Enable custom shell when login through ssh
 
 Add the following to ~.profile~ to run ~zsh~ automatically upon login:
@@ -39,7 +34,7 @@ located at ~/home/laurent/.config/sops/age/keys.txt~.
 
 * Updating
 The ~flake.lock~ file contains the commit hash of
-the nixpkgs/nixos-unstable repository used to construct
+the nixpkgs/nixos-unstable repository used to build
 this system.
 
 Run ~nix flake update~ from project's root to update
@@ -95,6 +90,4 @@ The ~root~ and ~$USER~ passwords are both set to ~nixos~ by default.
 Make sure to change them!
 
 * Resources
-- i3, doom emacs: [[https://github.com/kenranunderscore/dotfiles/blob/bb0d038f1f31d52acef0da777621dfc1ea4b8a6d/modules/doom/default.nix][kenranunderscore/dotfiles]]
-- https://github.com/doomemacs/doomemacs/blob/master/shell.nix
 - [[https://github.com/vimjoyer/nixconf.git]]
