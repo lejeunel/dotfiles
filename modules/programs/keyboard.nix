@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.qwerty-fr =
+  flake.modules.homeManager.keyboard =
     { pkgs, vars, ... }:
     let
       kbinput = "${
@@ -71,7 +71,7 @@
           _  _    _    _    _    _    _    _    _    _    _    _    _    _
           _  _    _    _    _    _    _  home   pgdn pgup end       _    _  _
           _  _    _    _    _    _    _ left down up right    _        _
-          _     _    _   _    _    _    _ A-b  A-a  A-e    A-f      _
+          _     _    _   _    _    _    _ A-b  A-e  A-a    A-f      _
           _   _    _           _           _    _    _    _    _   _    _
         )
 
@@ -89,7 +89,6 @@
     {
       home.packages = with pkgs; [
         kmonad
-        wtype
       ];
       home.file = {
         ".kmonad.kbd" = {
