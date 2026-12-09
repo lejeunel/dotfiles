@@ -29,7 +29,7 @@
               family = "Iosevka Nerd Font";
               style = "Bold Italic";
             };
-            size = 18;
+            size = 20;
           };
           window.padding = {
             x = 10;

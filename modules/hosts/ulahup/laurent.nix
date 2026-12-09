@@ -10,7 +10,6 @@
 
       aws
       email
-
       drawing
       messaging
       office

@@ -11,7 +11,6 @@
       ];
 
       networking.hostName = "barbidul"; # Define your hostname.
-      hardware.graphics.enable = true;
       powerManagement.enable = true;
       powerManagement.powertop.enable = true;
       services.thermald.enable = true;

@@ -10,6 +10,8 @@
 
       aws
 
+      sops
+      email
       drawing
       messaging
       office
