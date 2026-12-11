@@ -11,13 +11,10 @@
       ];
 
       sops.secrets.github-pat = { };
-      home.activation.gitCredentials = ''
-          cat > ${config.home.homeDirectory}/.git-credentials <<EOF
-        https://$(cat ${config.sops.secrets.github-pat.path})@github.com
-        EOF
-          chmod 600 ${config.home.homeDirectory}/.git-credentials
+      sops.templates."git-credentials".content = ''
+        https://${config.sops.placeholder.github-pat}@github.com
       '';
-      
+
       programs.git = {
         enable = true;
         settings = {
@@ -33,7 +30,7 @@
             unstage = "reset HEAD --";
             last = "log -1 HEAD";
           };
-          credential.helper = "store";
+          credential.helper = "store --file ${config.sops.templates."git-credentials".path}";
           init.defaultBranch = "main";
           pull.rebase = false;
         };
