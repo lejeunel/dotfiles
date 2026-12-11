@@ -5,7 +5,7 @@
       system-desktop
       dev
 
-      qwerty-fr
+      keyboard
 
       drawing
       messaging

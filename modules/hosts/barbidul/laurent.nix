@@ -4,7 +4,7 @@
     imports = with inputs.self.modules.homeManager; [
       system-desktop
 
-      qwerty-fr
+      keyboard
 
       dev
 
